@@ -1,0 +1,203 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CHO‘PON OTA MARKET{% endblock %}</title>
+
+    <meta name="description" content="CHO‘PON OTA MARKET — sifatli mahsulotlar va qulay xarid.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <style>
+        .header-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #183b29;
+            font-weight: 700;
+        }
+
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1d4930;
+            color: white;
+            font-size: 19px;
+            font-weight: 800;
+            text-transform: uppercase;
+            border: 2px solid #d5b45c;
+        }
+
+        .user-name {
+            font-size: 14px;
+        }
+
+        @media (max-width: 650px) {
+            .header-main {
+                flex-wrap: wrap;
+            }
+
+            .user-name {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="container header-main">
+
+        <a href="{% url 'home' %}" class="logo">
+            <span class="logo-icon">🌿</span>
+            <span>
+                CHO‘PON OTA
+                <strong>MARKET</strong>
+            </span>
+        </a>
+
+        <form action="{% url 'home' %}" method="get" class="header-search">
+            <input
+                type="text"
+                name="q"
+                placeholder="Mahsulot qidirish..."
+                value="{{ request.GET.q|default:'' }}"
+            >
+            <button type="submit">Qidirish</button>
+        </form>
+
+        <div class="header-actions">
+
+            {% if user.is_authenticated %}
+
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        {{ user.username|first|upper }}
+                    </div>
+
+                    <span class="user-name">
+                        {{ user.username }}
+                    </span>
+                </div>
+
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">
+                        Chiqish
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="account-link">
+                    👤 Kirish
+                </a>
+
+            {% endif %}
+
+            <a href="{% url 'cart' %}" class="cart-link">
+                🛒 Savatcha
+                <span class="cart-count">
+                    {{ cart_count|default:0 }}
+                </span>
+            </a>
+
+        </div>
+    </div>
+
+    <div class="navigation-wrap">
+        <div class="container navigation">
+
+            <a href="{% url 'home' %}" class="nav-link">
+                ⌂ Bosh sahifa
+            </a>
+
+            <a href="{% url 'home' %}#categories" class="nav-link">
+                ▦ Kategoriyalar
+            </a>
+
+            <a href="{% url 'home' %}#products" class="nav-link">
+                Mahsulotlar
+            </a>
+
+            <a href="{% url 'home' %}#about" class="nav-link">
+                Biz haqimizda
+            </a>
+
+        </div>
+    </div>
+
+</header>
+
+{% if messages %}
+<div class="container messages">
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="footer">
+
+    <div class="container footer-inner">
+
+        <div>
+            <a href="{% url 'home' %}" class="footer-logo">
+                CHO‘PON OTA MARKET
+            </a>
+            <p>Sifatli mahsulotlar — ishonchli xarid!</p>
+        </div>
+
+        <div>
+            <h3>Biz bilan bog‘laning</h3>
+            <p>☎ Aloqa uchun</p>
+            <p>📍 Toshkent, O‘zbekiston</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 CHO‘PON OTA MARKET.
+        Barcha huquqlar himoyalangan.
+    </div>
+
+</footer>
+
+<script src="{% static 'script.js' %}"></script>
+
+</body>
+</html>

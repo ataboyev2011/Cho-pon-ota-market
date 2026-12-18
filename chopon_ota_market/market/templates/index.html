@@ -1,0 +1,378 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Bosh sahifa | Cho‘pon Ota Market{% endblock %}
+
+{% block content %}
+
+<style>
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.category-card {
+    display: block;
+    overflow: hidden;
+    background: white;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #183b29;
+    box-shadow: 0 4px 16px rgba(0,0,0,.07);
+    transition: .25s;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+.category-card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    display: block;
+}
+
+.category-card-info {
+    padding: 15px;
+}
+
+.category-card-info h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.category-card-info span {
+    color: #b78325;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0 30px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.search-form button {
+    padding: 12px 22px;
+    background: #1d4930;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+@media(max-width: 800px) {
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+}
+
+@media(max-width: 450px) {
+    .category-card img {
+        height: 115px;
+    }
+
+    .category-card-info {
+        padding: 10px;
+    }
+
+    .category-card-info h3 {
+        font-size: 14px;
+    }
+
+    .search-form button {
+        padding: 10px 13px;
+    }
+}
+</style>
+
+<!-- BOSH SAHIFA -->
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <span class="eyebrow">CHO‘PON OTA MARKETGA XUSH KELIBSIZ</span>
+
+            <h1>Yangi mahsulotlar, <span>yaxshi narxlar!</span></h1>
+
+            <p>
+                Kundalik xaridlaringizni biz bilan oson va qulay
+                amalga oshiring. Sifatli mahsulotlar bir joyda!
+            </p>
+
+            <a href="#categories" class="primary-btn">
+                Xaridni boshlash →
+            </a>
+
+            <div class="hero-stat">
+                <div>
+                    <strong>100%</strong>
+                    <span>Sifat</span>
+                </div>
+
+                <div>
+                    <strong>24/7</strong>
+                    <span>Qulay xarid</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-picture">
+            <img
+                src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1000"
+                alt="Yangi sabzavot va mevalar"
+            >
+
+            <div class="floating-card">
+                <span>🌿</span>
+                <div>
+                    <strong>Yangi mahsulotlar</strong>
+                    <p>Sifat bizning ustuvorligimiz</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AFZALLIKLAR -->
+<section class="benefits">
+    <div class="container benefit-grid">
+
+        <div class="benefit-item">
+            <span>🚚</span>
+            <div>
+                <h3>Tezkor xizmat</h3>
+                <p>Qulay xarid jarayoni</p>
+            </div>
+        </div>
+
+        <div class="benefit-item">
+            <span>🌱</span>
+            <div>
+                <h3>Yangi mahsulotlar</h3>
+                <p>Sifatli tanlov</p>
+            </div>
+        </div>
+
+        <div class="benefit-item">
+            <span>💰</span>
+            <div>
+                <h3>Yaxshi narxlar</h3>
+                <p>Hamyonbop xarid</p>
+            </div>
+        </div>
+
+        <div class="benefit-item">
+            <span>⭐</span>
+            <div>
+                <h3>Ishonchli market</h3>
+                <p>Mijozlar uchun qulaylik</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FAQAT 8 TA KATEGORIYA -->
+<section class="section" id="categories">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">MAHSULOTLARNI TANLANG</span>
+                <h2>Kategoriyalar</h2>
+            </div>
+
+            <span class="muted">8 ta asosiy kategoriya</span>
+        </div>
+
+        <div class="category-grid">
+
+            {% for category in categories %}
+                {% if forloop.counter <= 8 %}
+
+                <a href="?category={{ category.id }}#products"
+                   class="category-card">
+
+                    {% if forloop.counter == 1 %}
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600" alt="Meva va sabzavotlar">
+
+                    {% elif forloop.counter == 2 %}
+                    <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600" alt="Sut mahsulotlari">
+
+                    {% elif forloop.counter == 3 %}
+                    <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=600" alt="Go‘sht mahsulotlari">
+
+                    {% elif forloop.counter == 4 %}
+                    <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600" alt="Ichimliklar">
+
+                    {% elif forloop.counter == 5 %}
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600" alt="Non mahsulotlari">
+
+                    {% elif forloop.counter == 6 %}
+                    <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600" alt="Yorma mahsulotlari">
+
+                    {% elif forloop.counter == 7 %}
+                    <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600" alt="Yog‘ mahsulotlari">
+
+                    {% elif forloop.counter == 8 %}
+                    <img src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=600" alt="Shirinliklar">
+                    {% endif %}
+
+                    <div class="category-card-info">
+                        <h3>{{ category.name }}</h3>
+                        <span>Mahsulotlarni ko‘rish →</span>
+                    </div>
+
+                </a>
+
+                {% endif %}
+            {% empty %}
+                <p>Hozircha kategoriyalar yo‘q.</p>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+<!-- QIDIRUV VA MAHSULOTLAR -->
+<section class="section products-section" id="products">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">BIZNING TANLOV</span>
+                <h2>Mahsulot qidirish</h2>
+            </div>
+        </div>
+
+        <form method="get" class="search-form">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Shampun, sovun, soda, kartoshka..."
+                value="{{ request.GET.q }}"
+            >
+
+            <button type="submit">Qidirish</button>
+
+        </form>
+
+        {% if request.GET.q or request.GET.category %}
+
+            <div class="product-grid">
+
+                {% for product in products %}
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        {% if product.image %}
+                            <img
+                                src="{{ product.image.url }}"
+                                alt="{{ product.name }}"
+                            >
+                        {% else %}
+                            <div class="placeholder-image">🛍️</div>
+                        {% endif %}
+
+                        <span class="product-category">
+                            {{ product.category.name }}
+                        </span>
+
+                    </div>
+
+                    <div class="product-details">
+
+                        <h3>{{ product.name }}</h3>
+
+                        <p>
+                            {{ product.description|default:"Sifatli mahsulot."|truncatechars:75 }}
+                        </p>
+
+                        <div class="product-footer">
+
+                            <strong>
+                                {{ product.price|floatformat:0 }} so‘m
+                            </strong>
+
+                            <form
+                                method="post"
+                                action="{% url 'add_to_cart' product.id %}"
+                            >
+                                {% csrf_token %}
+
+                                <button type="submit" class="add-cart">
+                                    + Savatga
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                    <div class="empty-products">
+                        <span>🛒</span>
+                        <h3>Mahsulot topilmadi</h3>
+                        <p>Boshqa mahsulot nomini yozib ko‘ring.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p style="text-align:center; color:#777; padding:20px;">
+                Mahsulotlarni ko‘rish uchun qidiruvga nomini yozing
+                yoki yuqoridagi kategoriyalardan birini tanlang.
+            </p>
+
+        {% endif %}
+
+    </div>
+</section>
+
+<!-- BIZ HAQIMIZDA -->
+<section class="about-section" id="about">
+    <div class="container about-content">
+
+        <div>
+            <span class="eyebrow">BIZ HAQIMIZDA</span>
+
+            <h2>
+                Cho‘pon Ota Market — sifatli xarid manzili!
+            </h2>
+
+            <p>
+                Biz mijozlarimizga qulay, zamonaviy va ishonchli
+                xarid tajribasini taqdim etishga intilamiz.
+            </p>
+        </div>
+
+        <div class="about-symbol">🌿</div>
+
+    </div>
+</section>
+
+{% endblock %}
